@@ -105,12 +105,13 @@ header.scrolled .nav{padding-top:12px; padding-bottom:12px}
 .hero-sub{font-size:clamp(17px,1.8vw,20px); color:var(--body); max-width:50ch; margin-bottom:10px}
 .hero-sub2{font-size:15.5px; color:var(--soft); max-width:48ch; margin-bottom:30px}
 .hero-cta{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:34px}
-.hero-by{font-size:15px; color:var(--soft); margin-bottom:14px; display:flex; align-items:center; gap:11px}
-.hero-by::before{content:""; width:24px; height:1px; background:var(--brand-bright); flex:0 0 auto}
-.hero-by b{font-family:var(--serif); color:var(--text); font-weight:600; letter-spacing:-.01em}
-.trust{display:flex; flex-wrap:wrap; gap:8px 18px; font-family:var(--mono); font-size:12.5px; color:var(--soft); letter-spacing:.04em; align-items:center}
+.hero-sig{margin-top:2px; padding-top:24px; border-top:1px solid var(--line)}
+.hero-by{font-size:14.5px; color:var(--soft); margin-bottom:12px}
+.hero-by b{font-family:var(--serif); color:var(--text); font-weight:600; letter-spacing:-.01em; font-size:15.5px}
+.trust{display:flex; flex-wrap:wrap; gap:8px 18px; font-family:var(--mono); font-size:12px; color:var(--soft); letter-spacing:.03em; align-items:center}
+.trust .ci{display:inline-flex; align-items:center; gap:7px; white-space:nowrap}
 .trust b{color:var(--text); font-weight:500}
-.trust .dot{width:4px; height:4px; border-radius:50%; background:var(--brand-bright)}
+.trust .dot{width:4px; height:4px; border-radius:50%; background:var(--brand-bright); flex:0 0 auto}
 
 /* growth panel (signature) */
 .panel{position:relative; background:linear-gradient(160deg,rgba(20,26,42,.85),rgba(11,14,23,.85)); border:1px solid var(--line-2);
