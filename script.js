@@ -97,28 +97,7 @@
     prevBtn.addEventListener('click',function(){ go(-1); restart(); });
     nextBtn.addEventListener('click',function(){ go(1); restart(); });
 
-    viewport.addEventListener('pointerdown',function(e){
-      if(animating) return;
-      dragging=true; startX=e.clientX; delta=0; suppressClick=false; track.style.transition='none'; stop();
-      try{ viewport.setPointerCapture(e.pointerId); }catch(_){}
-    });
-    viewport.addEventListener('pointermove',function(e){
-      if(!dragging) return; delta=e.clientX-startX;
-      track.style.transform='translate3d('+(tx()+delta)+'px,0,0)';
-    });
-    function endDrag(){
-      if(!dragging) return; dragging=false;
-      var steps=Math.round(-delta/step);
-      if(Math.abs(delta)>6) suppressClick=true;
-      if(steps!==0){ index+=steps; animating=true; animate(); }
-      else if(delta!==0){ animating=true; animate(); }
-      updateDots(); restart();
-    }
-    viewport.addEventListener('pointerup',endDrag);
-    viewport.addEventListener('pointercancel',endDrag);
-    track.addEventListener('click',function(e){ if(suppressClick){ e.preventDefault(); e.stopPropagation(); suppressClick=false; } },true);
-
-    function start(){ if(rm) return; stop(); timer=setInterval(function(){ if(!dragging&&!animating) go(1); },AUTO); }
+    function start(){ if(rm) return; stop(); timer=setInterval(function(){ if(!animating) go(1); },AUTO); }
     function stop(){ if(timer){ clearInterval(timer); timer=null; } }
     function restart(){ stop(); start(); }
     car.addEventListener('pointerenter',stop);

@@ -286,9 +286,8 @@ header.scrolled .nav{padding-top:12px; padding-bottom:12px}
 /* testimonial carousel */
 .tcar{position:relative}
 .tcar-viewport{overflow:hidden}
-.tcar-track{display:flex; gap:22px; align-items:stretch; touch-action:pan-y; cursor:grab; user-select:none}
-.tcar-track:active{cursor:grabbing}
-.tcar img{-webkit-user-drag:none; user-drag:none; pointer-events:none}
+.tcar-track{display:flex; gap:22px; align-items:stretch}
+.tcar img{-webkit-user-drag:none; user-drag:none}
 .tslide{flex:0 0 auto; display:flex}
 .tslide .quote{width:100%; display:flex; flex-direction:column}
 .tslide .quote p{margin:6px 0 24px}
