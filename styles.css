@@ -283,6 +283,25 @@ header.scrolled .nav{padding-top:12px; padding-bottom:12px}
 .attr .who a{color:var(--brand-bright)}
 .stars{display:flex; gap:3px; margin-bottom:14px; color:#FFC555}
 
+/* testimonial carousel */
+.tcar{position:relative}
+.tcar-viewport{overflow:hidden}
+.tcar-track{display:flex; gap:22px; align-items:stretch; touch-action:pan-y; cursor:grab; user-select:none}
+.tcar-track:active{cursor:grabbing}
+.tcar img{-webkit-user-drag:none; user-drag:none; pointer-events:none}
+.tslide{flex:0 0 auto; display:flex}
+.tslide .quote{width:100%; display:flex; flex-direction:column}
+.tslide .quote p{margin:6px 0 24px}
+.tslide .attr{margin-top:auto}
+.tcar-controls{display:flex; align-items:center; justify-content:center; gap:18px; margin-top:32px}
+.tcar-btn{width:46px; height:46px; border-radius:50%; display:grid; place-items:center; cursor:pointer;
+  background:rgba(255,255,255,.04); border:1px solid var(--line-2); color:var(--text); transition:transform .25s,border-color .25s,background .25s}
+.tcar-btn:hover{border-color:var(--brand-bright); background:rgba(79,107,239,.12); transform:translateY(-1px)}
+.tcar-btn:focus-visible{outline:2px solid var(--brand-bright); outline-offset:3px}
+.tcar-dots{display:flex; align-items:center; gap:9px}
+.tcar-dots button{width:8px; height:8px; border-radius:50%; border:0; padding:0; cursor:pointer; background:var(--line-2); transition:.3s}
+.tcar-dots button.on{background:var(--brand-bright); width:24px; border-radius:5px}
+
 /* ---------- form ---------- */
 .apply{position:relative; overflow:hidden}
 .apply .aglow{position:absolute; inset:0; z-index:0; background:radial-gradient(ellipse 60% 60% at 50% 0%,rgba(53,83,207,.28),transparent 60%)}
