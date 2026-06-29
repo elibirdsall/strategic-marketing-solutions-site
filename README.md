@@ -32,7 +32,7 @@ Also works on Netlify, Vercel, or Cloudflare Pages with no build command.
 
 ## SEO
 
-Basic on-page SEO is built in: a keyword-focused title and meta description (primary keyword: Eli Birdsall),
+Basic on-page SEO is built in: a keyword-focused title and meta description (primary keyword: Strategic Marketing Solutions),
 Open Graph + Twitter cards, JSON-LD structured data (ProfessionalService + founder Eli Birdsall + service
 offers + five-star client reviews), descriptive keyword-rich image filenames and alt text, plus robots.txt
 and sitemap.xml.
