@@ -309,6 +309,8 @@ header.scrolled .nav{padding-top:12px; padding-bottom:12px}
 .field.err input,.field.err select,.field.err textarea{border-color:var(--warn)}
 .formcard .btn{width:100%; justify-content:center; margin-top:6px; font-size:16px; padding:16px}
 .fnote{margin-top:14px; text-align:center; font-family:var(--mono); font-size:11.5px; color:var(--soft); letter-spacing:.04em}
+.ferror{color:var(--warn); display:none}
+.ferror.show{display:block}
 .success{display:none; text-align:center; padding:34px 10px}
 .success.show{display:block}
 .success .ok{width:64px; height:64px; border-radius:50%; background:rgba(95,224,176,.14); border:1px solid rgba(95,224,176,.4); display:grid; place-items:center; margin:0 auto 20px; color:var(--ok)}

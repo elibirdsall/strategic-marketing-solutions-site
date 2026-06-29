@@ -2,7 +2,7 @@
 
 Marketing strategy & system design landing page for **Eli Birdsall / Strategic Marketing Solutions**.
 Dark, conversion-focused single-page site with a parallax hero, an interactive "growth system" chart,
-an animated process timeline, and a strategy-call application form.
+an animated process timeline, and a strategy-call application form wired to Formspree.
 
 ## Project structure
 
@@ -11,60 +11,38 @@ strategic-marketing-solutions/
 ├── index.html        # page markup
 ├── styles.css        # all styling (design tokens, layout, animations)
 ├── script.js         # parallax, scroll reveals, chart tooltips, mobile nav, form
-├── assets/
-│   ├── logo-mark.png        # transparent blue mark (used in nav/footer)
-│   ├── logo-full.png        # full original logo with wordmark
-│   ├── apm-foundation.png   # testimonial logo (Sgt. APM Foundation)
-│   ├── favicon.png
-│   ├── apple-touch-icon.png
-│   └── og-image.png         # social share preview (1200×630)
+├── assets/           # logo mark, full logo, testimonial logo, favicon, icons, OG image
 ├── README.md
 ├── .gitignore
 └── LICENSE.txt
 ```
 
-Fonts (Bricolage Grotesque, Inter, IBM Plex Mono) load from Google Fonts via `<link>` — no build step required.
+Fonts (Bricolage Grotesque, Inter, IBM Plex Mono) load from Google Fonts via `<link>` — no build step.
 
 ## Run locally
 
-It's plain static HTML/CSS/JS. Either open `index.html` directly, or serve it:
-
 ```bash
-# Python
-python3 -m http.server 8000
-# then visit http://localhost:8000
+python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
 ## Deploy
 
 **GitHub Pages:** push to a repo, then Settings → Pages → Build from branch → `main` / root.
-Your site publishes at `https://<user>.github.io/<repo>/`.
+Also works on Netlify, Vercel, or Cloudflare Pages with no build command.
 
-Works the same on Netlify, Vercel, or Cloudflare Pages — no framework or build command needed.
+## Application form (Formspree)
 
-## Connect the application form
+The "Apply for a Strategy Call" form posts to Formspree via `fetch()` (no page reload), with
+loading, success, and error states, and resets on success.
 
-The "Apply for a Strategy Call" form currently validates input and shows a confirmation, but does
-**not** send anywhere yet. In `script.js`, find the comment:
-
-```
-/* NOTE: wire this to your CRM / form endpoint ... */
-```
-
-Replace that section with a `fetch()` POST to your handler (Formspree, Zapier/Make webhook,
-Netlify Forms, or your CRM API). Example:
-
-```js
-await fetch('https://YOUR-ENDPOINT', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify(Object.fromEntries(new FormData(form)))
-});
-```
+- Endpoint: `https://formspree.io/f/mbdvkkwn` (set on the form's `action` attribute in `index.html`).
+- Fields are sent with these labels: Name, Business Name, Website, Monthly Marketing Budget,
+  Biggest Challenge, email (used by Formspree as reply-to), Phone.
+- To change the destination, update the `action` URL on `#applyForm` in `index.html`.
 
 ## Editing notes
 
-- Brand color is `--brand: #3553CF` (defined at the top of `styles.css`).
+- Brand color is `--brand: #3553CF` (top of `styles.css`).
 - Copy lives directly in `index.html`.
 - Animations respect `prefers-reduced-motion`.
 

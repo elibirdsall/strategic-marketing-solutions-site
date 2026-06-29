@@ -433,13 +433,13 @@
         </ul>
       </div>
       <div class="formcard reveal">
-        <form id="applyForm" novalidate>
+        <form id="applyForm" action="https://formspree.io/f/mbdvkkwn" method="POST" novalidate>
           <div class="fgrid">
-            <div class="field"><label>Name <span class="req">*</span></label><input name="name" type="text" placeholder="Your name" required></div>
-            <div class="field"><label>Business name <span class="req">*</span></label><input name="business" type="text" placeholder="Company" required></div>
-            <div class="field full"><label>Website</label><input name="website" type="text" placeholder="https://"></div>
+            <div class="field"><label>Name <span class="req">*</span></label><input name="Name" type="text" placeholder="Your name" required></div>
+            <div class="field"><label>Business name <span class="req">*</span></label><input name="Business Name" type="text" placeholder="Company" required></div>
+            <div class="field full"><label>Website</label><input name="Website" type="text" placeholder="https://"></div>
             <div class="field full"><label>Monthly marketing budget <span class="req">*</span></label>
-              <select name="budget" required>
+              <select name="Monthly Marketing Budget" required>
                 <option value="" disabled selected>Select a range…</option>
                 <option>Under $1K / month</option>
                 <option>$1K – $5K / month</option>
@@ -448,13 +448,14 @@
                 <option>$20K+ / month</option>
               </select>
             </div>
-            <div class="field full"><label>Biggest challenge <span class="req">*</span></label><textarea name="challenge" placeholder="What's the main thing you want to fix or grow?" required></textarea></div>
+            <div class="field full"><label>Biggest challenge <span class="req">*</span></label><textarea name="Biggest Challenge" placeholder="What's the main thing you want to fix or grow?" required></textarea></div>
             <div class="field"><label>Email <span class="req">*</span></label><input name="email" type="email" placeholder="you@company.com" required></div>
-            <div class="field"><label>Phone</label><input name="phone" type="tel" placeholder="(000) 000-0000"></div>
+            <div class="field"><label>Phone</label><input name="Phone" type="tel" placeholder="(000) 000-0000"></div>
           </div>
           <button class="btn btn-primary" type="submit">Submit application
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
           </button>
+          <p class="fnote ferror" id="formErr" role="alert"></p>
           <p class="fnote">Limited strategy spots · I personally review every application.</p>
         </form>
         <div class="success" id="success">

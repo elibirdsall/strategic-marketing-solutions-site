@@ -127,7 +127,7 @@
   }
 
   /* form */
-  var form = document.getElementById('applyForm'), success = document.getElementById('success');
+  var form = document.getElementById('applyForm'), success = document.getElementById('success'), formErr = document.getElementById('formErr');
   if(form){
     form.addEventListener('submit', function(e){
       e.preventDefault();
@@ -138,9 +138,26 @@
         if(bad) ok=false;
       });
       if(!ok){ form.querySelector('.field.err input,.field.err select,.field.err textarea').focus(); return; }
-      /* NOTE: wire this to your CRM / form endpoint (e.g. fetch POST) — currently shows confirmation only */
-      form.style.display='none'; success.classList.add('show');
-      success.scrollIntoView({behavior: rm?'auto':'smooth', block:'center'});
+      var btn = form.querySelector('button[type=submit]'), orig = btn.innerHTML;
+      if(formErr) formErr.classList.remove('show');
+      btn.disabled = true; btn.textContent = 'Submitting…';
+      fetch(form.action, { method:'POST', headers:{'Accept':'application/json'}, body:new FormData(form) })
+        .then(function(res){
+          if(res.ok){
+            form.reset();
+            form.style.display='none';
+            success.classList.add('show');
+            success.scrollIntoView({behavior: rm?'auto':'smooth', block:'center'});
+          } else {
+            return res.json().then(function(data){
+              throw new Error((data && data.errors) ? data.errors.map(function(x){return x.message;}).join(', ') : 'Submission failed. Please try again.');
+            });
+          }
+        })
+        .catch(function(err){
+          btn.disabled = false; btn.innerHTML = orig;
+          if(formErr){ formErr.textContent = (err && err.message) ? err.message : 'Something went wrong — please try again, or email me directly.'; formErr.classList.add('show'); }
+        });
     });
     form.querySelectorAll('input,select,textarea').forEach(function(f){
       f.addEventListener('input', function(){ f.closest('.field').classList.remove('err'); });
