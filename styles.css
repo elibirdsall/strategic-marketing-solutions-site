@@ -272,14 +272,14 @@ header.scrolled .nav{padding-top:12px; padding-bottom:12px}
 .tst-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:22px}
 .quote{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:36px 36px 30px; position:relative}
 .quote .mark{font-family:var(--serif); font-size:64px; line-height:.6; color:var(--brand); opacity:.4; height:32px}
-.quote p{font-family:var(--serif); font-weight:500; font-size:clamp(18px,2.2vw,23px); line-height:1.4; color:var(--text); margin:8px 0 26px; letter-spacing:-.01em}
+.quote p{font-family:var(--serif); font-weight:500; font-size:clamp(16px,1.55vw,19px); line-height:1.55; color:var(--text); margin:0 0 22px; letter-spacing:-.01em}
 .quote.sm p{font-size:clamp(16px,1.9vw,19px)}
-.attr{display:flex; align-items:center; gap:14px}
+.attr{display:flex; flex-direction:column; align-items:flex-start; gap:13px}
 .attr .av{width:50px; height:50px; border-radius:50%; background:#fff; display:grid; place-items:center; flex:0 0 auto; overflow:hidden; box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .attr .av img{width:42px; height:42px; object-fit:contain}
 .attr .av.mono{background:linear-gradient(135deg,var(--brand-2),var(--cyan)); color:#fff; font-family:var(--serif); font-weight:700; font-size:18px}
-.attr .who b{display:block; font-size:14.5px; color:var(--text); font-weight:600}
-.attr .who span{font-size:12.5px; color:var(--soft)}
+.attr .who b{display:block; font-size:clamp(11.5px,3.4vw,15px); color:var(--text); font-weight:600; white-space:nowrap; letter-spacing:-.01em; margin-bottom:3px}
+.attr .who span{display:block; font-size:12.5px; color:var(--soft); line-height:1.65}
 .attr .who a{color:var(--brand-bright)}
 .stars{display:flex; gap:3px; margin-bottom:14px; color:#FFC555}
 
@@ -289,9 +289,8 @@ header.scrolled .nav{padding-top:12px; padding-bottom:12px}
 .tcar-track{display:flex; gap:22px; align-items:stretch}
 .tcar img{-webkit-user-drag:none; user-drag:none}
 .tslide{flex:0 0 auto; display:flex}
-.tslide .quote{width:100%; display:flex; flex-direction:column}
-.tslide .quote p{margin:6px 0 24px}
-.tslide .attr{margin-top:auto}
+.tslide .quote{width:100%; display:flex; flex-direction:column; padding:30px 30px 26px}
+.tslide .attr{margin-top:auto; padding-top:20px; border-top:1px solid var(--line)}
 .tcar-controls{display:flex; align-items:center; justify-content:center; gap:18px; margin-top:32px}
 .tcar-btn{width:46px; height:46px; border-radius:50%; display:grid; place-items:center; cursor:pointer;
   background:rgba(255,255,255,.04); border:1px solid var(--line-2); color:var(--text); transition:transform .25s,border-color .25s,background .25s}
