@@ -67,9 +67,17 @@
       ttip.querySelector('.ph').textContent=p[0];
       ttip.querySelector('b').textContent=p[1];
       ttip.querySelector('.ds').textContent=p[2];
-      var node=document.getElementById('node'+i), nr=node.getBoundingClientRect(), pr=panelEl.getBoundingClientRect();
-      ttip.style.left=(nr.left+nr.width/2-pr.left)+'px';
-      ttip.style.top=(nr.top-pr.top)+'px';
+      var node=document.getElementById('node'+i);
+      var nr=node.getBoundingClientRect(), pr=panelEl.getBoundingClientRect();
+      var cx=nr.left+nr.width/2-pr.left, nodeTop=nr.top-pr.top, nodeBot=nr.bottom-pr.top;
+      var tw=ttip.offsetWidth, th=ttip.offsetHeight, m=8, pw=pr.width;
+      var left=(pw-2*m<tw)?pw/2:Math.min(Math.max(cx, m+tw/2), pw-m-tw/2);
+      ttip.style.left=left+'px';
+      var ax=Math.min(Math.max(((cx-(left-tw/2))/tw)*100,12),88);
+      ttip.style.setProperty('--ax',ax+'%');
+      var below=nodeTop<(th+22);
+      ttip.classList.toggle('below',below);
+      ttip.style.top=(below?nodeBot:nodeTop)+'px';
       ttip.classList.add('show');
       guide.setAttribute('x1',x); guide.setAttribute('x2',x);
       chart.classList.add('act');
@@ -82,11 +90,11 @@
     }
     chart.querySelectorAll('.hit').forEach(function(h){
       var i=+h.getAttribute('data-i'), x=+h.getAttribute('data-x');
-      h.addEventListener('pointerenter',function(){ show(i,x); });
-      h.addEventListener('pointerleave',function(e){ if(e.pointerType!=='touch') hide(); });
-      h.addEventListener('click',function(ev){ ev.stopPropagation(); active===i?hide():show(i,x); });
+      h.addEventListener('pointerenter',function(e){ if(e.pointerType==='touch') return; show(i,x); });
+      h.addEventListener('pointerleave',function(e){ if(e.pointerType==='touch') return; hide(); });
+      h.addEventListener('pointerdown',function(e){ if(e.pointerType!=='touch') return; e.preventDefault(); e.stopPropagation(); (active===i)?hide():show(i,x); });
     });
-    document.addEventListener('click',function(e){ if(!chart.contains(e.target)) hide(); });
+    document.addEventListener('pointerdown',function(e){ if(!chart.contains(e.target)) hide(); });
     window.addEventListener('scroll',function(){ if(active!==null) hide(); }, {passive:true});
   })();
 
