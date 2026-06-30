@@ -38,6 +38,17 @@
     io.observe(el);
   });
 
+  /* cursor-follow spotlight on service/offer cards */
+  if(!rm){
+    document.querySelectorAll('.card').forEach(function(c){
+      c.addEventListener('pointermove', function(e){
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+        c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+      });
+    });
+  }
+
   /* draw growth panel */
   var panel = document.getElementById('panel');
   var pio = new IntersectionObserver(function(entries){
@@ -203,7 +214,13 @@
         f.closest('.field').classList.toggle('err', bad);
         if(bad) ok=false;
       });
-      if(!ok){ form.querySelector('.field.err input,.field.err select,.field.err textarea').focus(); return; }
+      var svc = form.querySelector('input[name="Services Interested In"]');
+      if(svc){
+        var picked = form.querySelector('input[name="Services Interested In"]:checked');
+        svc.closest('.field').classList.toggle('err', !picked);
+        if(!picked) ok=false;
+      }
+      if(!ok){ var f1 = form.querySelector('.field.err input,.field.err select,.field.err textarea'); if(f1) f1.focus(); return; }
       var btn = form.querySelector('button[type=submit]'), orig = btn.innerHTML;
       if(formErr) formErr.classList.remove('show');
       btn.disabled = true; btn.textContent = 'Submitting…';
@@ -226,7 +243,8 @@
         });
     });
     form.querySelectorAll('input,select,textarea').forEach(function(f){
-      f.addEventListener('input', function(){ f.closest('.field').classList.remove('err'); });
+      var clear = function(){ var fl=f.closest('.field'); if(fl) fl.classList.remove('err'); };
+      f.addEventListener('input', clear); f.addEventListener('change', clear);
     });
   }
 })();
